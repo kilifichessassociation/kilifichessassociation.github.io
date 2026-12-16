@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kilifi County Chess Association</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      color: #212121;
+      background: url('https://res.cloudinary.com/dfmpym7ed/image/upload/v1756439698/9774b1c4-9a1c-4d19-a5a1-d4901954c2f1_1_vl7qzh.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    .header-logo {
+      max-width: 240px;
+      height: auto;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+    }
+    nav {
+      background: #0066cc;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      display: block;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    nav a:hover {
+      background: #004080;
+    }
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    section {
+      margin-bottom: 3rem;
+      background: white;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
+    }
+    h2 {
+      border-bottom: 3px solid #004080;
+      padding-bottom: 0.25rem;
+      color: #004080;
+    }
+    .mission-vision p {
+      line-height: 1.5;
+      max-width: 700px;
+      margin: 0.5rem 0 1.5rem;
+    }
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+      justify-items: center;
+    }
+    .player-card {
+      text-align: center;
+      background: #e6f0ff;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .player-card img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #004080;
+      margin-bottom: 0.5rem;
+      background: #ccc;
+      cursor: pointer;
+    }
+    .player-card a {
+      color: #004080;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .player-card a:hover {
+      text-decoration: underline;
+    }
+    .contact-whatsapp {
+      background: #25d366;
+      color: white;
+      padding: 0.75rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: background 0.3s ease;
+    }
+    .contact-whatsapp:hover {
+      background: #128c43;
+    }
+    .contact-whatsapp svg {
+      margin-right: 0.5rem;
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+    footer {
+      background: #004080;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+    }
+    /* Partners vertical pill buttons style */
+    #partners ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 1rem 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    #partners li {
+      background: #004080;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 24px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 64, 128, 0.6);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 250px;
+    }
+    #partners li img {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: white;
+      padding: 2px;
+      box-shadow: 0 0 3px rgba(0,0,0,0.3);
+    }
+    #partners li a {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+    }
+    /* Register button styling */
+    .register-link {
+      background-color: #004080;
+      color: white;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 0.3rem;
+      transition: background-color 0.3s ease;
+    }
+    .register-link:hover {
+      background-color: #00264d;
+      text-decoration: none;
+    }
+    /* New styling for images in sections */
+    .section-image {
+      max-width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,64,128,0.3);
+      margin: 1rem 0 1.5rem 0;
+      display: block;
+      height: auto;
+    }
+    .home-training-images {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .home-training-images img {
+      max-width: 48%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,64,128,0.3);
+    }
+    /* Establishment section background overlay with Kenyan flag */
+    #establishment-section {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    #establishment-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://res.cloudinary.com/dfmpym7ed/image/upload/v1757187197/Flag_of_Kenya.svg_iq50yq.png') no-repeat center center;
+      background-size: cover;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756620121/IMG-20250831-WA0008_szjbtb.jpg" alt="Kilifi County Chess Association Logo" class="header-logo" />
+    <h1>Kilifi County Chess Association</h1>
+  </header>
+  <nav aria-label="Primary navigation">
+    <a href="#upcoming-tournaments">Upcoming Tournaments</a>
+    <a href="#chess-in-schools">Chess in Schools</a>
+    <a href="#home-training">Home Chess Training</a>
+    <a href="#weekend-practice">Weekend Chess Practice</a>
+    <a href="#merchandise">Chess Merchandise</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+  <main>
+    <section id="establishment-section" aria-label="Legal Establishment Statement">
+      <p style="max-width:700px; margin: 0.5rem auto 2rem auto; line-height:1.5; color:#004080; font-style: italic;">
+        The Kilifi County Chess Association was formally established in the year 2024 pursuant to the mandates stipulated under the Sports Act, which requires the constitution of county-level sporting associations. In observance of Article 10 of the Constitution of Kenya, this association is constituted to promote organized chess activities within Kilifi County, ensuring compliance with national governance structures and fostering the integrity, development, and regulation of the sport at the county level.
+      </p>
+    </section>
+    <section class="mission-vision" aria-label="Mission and Vision">
+      <h2>Our Mission</h2>
+      <p>To promote the game of chess across Kilifi County by nurturing talent, encouraging strategic thinking, and fostering a vibrant chess community inclusive of players of all ages and skill levels.</p>
+      <h2>Our Vision</h2>
+      <p>To make Kilifi a leading chess hub in Kenya, recognized for developing world-class players, integrating chess into schools, and promoting the values of sportsmanship, critical thinking, and lifelong learning.</p>
+    </section>
+    <section id="top-players" aria-label="Top Chess Players">
+      <h2>Top Players of Kilifi County</h2>
+      <div class="players-grid">
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/10802541" target="_blank" rel="noopener" title="Master Jackson Kalema FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598260/FB_IMG_1756595834129_gznrml.jpg" alt="Master Jackson Kalema" />
+            <p>Master Jackson Kalema</p>
+          </a>
+        </article>
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/10815023" target="_blank" rel="noopener" title="Chahindi Mbiu Muluda FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598260/IMG_20250816_141244_197_z5kcdo.jpg" alt="Chahindi Mbiu Muluda" />
+            <p>Chahindi Mbiu Muluda</p>
+          </a>
+        </article>
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/10831312" target="_blank" rel="noopener" title="Ngugi Clinton FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598258/FB_IMG_1756595683097_nng5iy.jpg" alt="Ngugi Clinton" />
+            <p>Ngugi Clinton</p>
+          </a>
+        </article>
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/10823174" target="_blank" rel="noopener" title="Daniel Kimaiga FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598260/WhatsApp-Image-2019-10-20-at-4.47.05-PM-768x627_jvk9vl.jpg" alt="Daniel Kimaiga" />
+            <p>Daniel Kimaiga</p>
+          </a>
+        </article>
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/1508814" target="_blank" rel="noopener" title="Jenssveen Trym FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756598259/IMG-20250712-WA0039_vw0q3k.jpg" alt="Jenssveen Trym" />
+            <p>Jenssveen Trym</p>
+          </a>
+        </article>
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/10823166" target="_blank" rel="noopener" title="Samuel Wafula FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756670921/Screenshot_20250831-230618_2_p1ve9d.jpg" alt="Samuel Wafula" />
+            <p>Samuel Wafula</p>
+          </a>
+        </article>
+        <article class="player-card">
+          <a href="https://ratings.fide.com/profile/10825711" target="_blank" rel="noopener" title="Collins Kiruri FIDE Profile">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756671870/FB_IMG_1756671791061_tdbf6q.jpg" alt="Collins Kiruri" />
+            <p>Collins Kiruri</p>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section id="upcoming-tournaments" aria-label="Upcoming Tournaments">
+      <h2>Upcoming Tournaments</h2>
+      <p>Upcoming tournaments will be posted here soon. Stay tuned for announcements and registration details!</p>
+    </section>
+    <section id="chess-in-schools" aria-label="Chess In Schools">
+      <h2>Chess in Schools</h2>
+      <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1757183729/Gemini_Generated_Image_8979ph8979ph8979_tv4qkh.png" alt="Chess in Schools" class="section-image" />
+      <p>
+        We collaborate with schools across Kilifi County to introduce chess clubs and offer chess training to young minds, promoting critical thinking and problem-solving skills.
+      </p>
+      <p>
+        Chess is actively played at <a href="https://www.mudzinischool.org/" target="_blank" rel="noopener">Mudzini School</a> and <a href="https://www.sandpiperinternationalschool.com/" target="_blank" rel="noopener">Sandpiper International School</a>.
+      </p>
+    </section>
+    <section id="home-training" aria-label="Home Chess Training">
+      <h2>Home Chess Training</h2>
+      <div class="home-training-images">
+        <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1757184351/unnamed_3_r79xlm.png" alt="Home Chess Training 1" />
+        <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1757184351/unnamed_2_xg3d4n.png" alt="Home Chess Training 2" />
+      </div>
+      <p>
+        The Kilifi Chess Association has a team of dedicated, seasoned players who deliver home chess lessons for persons of any age.
+      </p>
+      <p>
+        Access online resources, tutorials, and training modules designed for players to improve their chess skills from the comfort of their homes.
+      </p>
+    </section>
+    <section id="weekend-practice" aria-label="Weekend Chess Practice">
+      <h2>Weekend Chess Practice</h2>
+      <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1757184351/unnamed_4_mgzugc.png" alt="Weekend Chess Practice" class="section-image" />
+      <p>
+        Join us every weekend for practice sessions open to all skill levels. Active practice happens on weekends at Pwani University, Kivukoni, and Mnarani, plus many other areas.
+      </p>
+      <p>
+        Dates, times, and venues are shared regularly, fostering community and friendly competition.
+      </p>
+    </section>
+    <section id="merchandise" aria-label="Chess Merchandise">
+      <h2>Chess Merchandise</h2>
+      <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1757185478/Gemini_Generated_Image_amwwwiamwwwiamww_u0pyte.png" alt="Chess Merchandise" class="section-image" />
+      <p>Show your Kilifi Chess pride! We offer official merchandise including chess sets, apparel, and accessories. Check back soon for an online store launch.</p>
+    </section>
+    <section id="gallery" aria-label="Gallery">
+      <h2>Gallery</h2>
+      <p>
+        Explore photos from tournaments, training sessions, school programs, and community events celebrating chess across Kilifi County.
+      </p>
+      <p>
+        <a href="https://photos.app.goo.gl/d6rSuafPPZkz5Jbw6" target="_blank" rel="noopener noreferrer" class="register-link" style="max-width: fit-content;">
+          View Our Photo Album
+        </a>
+      </p>
+    </section>
+    <section id="partners" aria-label="Partners">
+      <h2>Our Partners</h2>
+      <ul>
+        <li>
+          <a href="https://eservices.kilifi.go.ke/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756590339/download_k6zb3y.jpg" alt="Kilifi County Government Logo" />
+            Kilifi County Government
+          </a>
+        </li>
+        <li>
+          <a href="https://chesskenya.co.ke/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756590177/download_2_akuvfa.png" alt="Chess Kenya Federation Logo" />
+            Chess Kenya Federation
+          </a>
+        </li>
+        <li>
+          <a href="https://www.fide.com/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756590177/download_3_hwxxmc.png" alt="FIDE Logo" />
+            FIDE
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/MombasaChessClub" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756590178/images_1_bdt24b.jpg" alt="Mombasa Chess Club Logo" />
+            Mombasa Chess Club
+          </a>
+        </li>
+        <li>
+          <a href="https://www.lighthousechessclub.com/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756590177/download_bijm4c.png" alt="Lighthouse Chess Club Logo" />
+            Lighthouse Chess Club
+          </a>
+        </li>
+        <li>
+          <a href="https://www.pu.ac.ke/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756590339/download_1_dl7rrk.jpg" alt="Pwani University Logo" />
+            Pwani University
+          </a>
+        </li>
+        <li>
+          <a href="https://www.facebook.com/share/1C9FCSkcYW/https://www.facebook.com/share/1C9FCSkcYW/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756672288/FB_IMG_1756672175125_kuv0nb.jpg" alt="MSETO Logo" />
+            MSETO
+          </a>
+        </li>
+        <li>
+          <a href="https://ngaosports.com/" target="_blank" rel="noopener">
+            <img src="https://res.cloudinary.com/dfmpym7ed/image/upload/v1756672508/FB_IMG_1756672474796_huswfx.jpg" alt="Ngao Sports Academy Logo" />
+            Ngao Sports Academy
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section id="contact" aria-label="Contact Us">
+      <h2>Contact Us</h2>
+      <p>Reach out via WhatsApp for inquiries, membership, or support.</p>
+      <a class="contact-whatsapp" href="https://wa.me/254708141968" target="_blank" rel="noopener" aria-label="Contact Kilifi County Chess Association on WhatsApp +254 708 141968">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20.52 3.48A11.809 11.809 0 0 0 12 .003C6.477.003 2.002 4.477 2.002 9.998c0 1.767.463 3.503 1.341 5.006L.24 23.397l8.648-3.353a9.899 9.899 0 0 0 3.112.54h.001c6.523 0 11.998-4.474 11.998-9.997a11.804 11.804 0 0 0-3.58-8.111zm-8.517 16.42c-2.296 0-4.43-1.2-5.555-3.237l-.399-.711-2.318.9.779-2.388-.422-.705A5.755 5.755 0 0 1 6.166 7.66c.972-.995 2.307-1.537 3.829-1.537 2.295 0 4.43 1.2 5.555 3.237 1.123 2.036.748 4.524-.946 6.286-.213.254-.466.49-.755.705a5.651 5.651 0 0 1-3.787 1.553zm3.374-6.873c-.19-.087-1.122-.554-1.297-.616-.186-.066-.323-.1-.46.086-.138.185-.53.615-.649.74-.12.128-.244.144-.451.05-.205-.097-.865-.318-1.65-1.02-.61-.544-1.02-1.214-1.142-1.419-.12-.204-.013-.315.086-.402.088-.088.19-.228.287-.343.094-.114.125-.19.188-.316.06-.128.03-.243-.015-.35-.044-.115-.457-1.098-.627-1.5-.165-.39-.33-.338-.455-.344-.12-.007-.254-.01-.39-.01-.134 0-.35.05-.533.243-.182.192-.695.68-.695 1.656 0 .976.712 1.916.811 2.05.096.13 1.399 2.136 3.392 2.993.474.205.843.328 1.132.42.475.156.907.134 1.25.08.38-.06 1.162-.474 1.327-.933.163-.458.163-.852.114-.933s-.188-.13-.377-.217z"></path>
+        </svg>
+        +254 708 141968
+      </a>
+      <div class="social-links" aria-label="Social media links">
+        <a href="https://facebook.com/kilifichess" target="_blank" rel="noopener" aria-label="Kilifi County Chess Association Facebook page" title="Facebook">&#x1F4F7;</a>
+        <a href="https://twitter.com/kilifichess" target="_blank" rel="noopener" aria-label="Kilifi County Chess Association Twitter page" title="Twitter">&#x1F426;</a>
+        <a href="https://instagram.com/kilifichess" target="_blank" rel="noopener" aria-label="Kilifi County Chess Association Instagram page" title="Instagram">&#x1F4F8;</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>© 2025 Kilifi County Chess Association. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+
